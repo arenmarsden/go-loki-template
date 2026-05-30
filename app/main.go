@@ -55,7 +55,7 @@ func main() {
 	router.HandleFunc("GET /error", errorRoute)
 	router.HandleFunc("GET /success", successRoute)
 
-	if err := http.ListenAndServe(":8081", logMiddleware(router)); err != nil {
+	if err := http.ListenAndServe(":8080", logMiddleware(router)); err != nil {
 		slog.Error("failed to start server")
 		os.Exit(1)
 	}
